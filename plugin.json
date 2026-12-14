@@ -1,0 +1,12 @@
+{
+  "name": "spec-driven-dev",
+  "displayName": "Spec-Driven Development",
+  "version": "1.0.0",
+  "description": "A gated 4-stage workflow (grill-my-idea -> generate-prd -> architecture-and-standards -> implement-milestone) that turns rough project ideas into traceable PRDs, ADRs, engineering standards, CI gates, and TDD-verified code.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Interview me to turn my rough idea into docs/project-idea.md",
+    "Generate docs/prd.md and ADRs/standards from my project idea",
+    "Plan and implement Milestone 1 from docs/prd.md using TDD"
+  ]
+}
