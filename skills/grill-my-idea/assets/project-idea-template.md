@@ -9,6 +9,7 @@
 ## 3. Current process & proposed improvement
 - **As-Is (Current process):** <!-- How users handle this today and where it breaks down. -->
 - **To-Be (Proposed improvement):** <!-- How the application changes the workflow and why it is better. -->
+- **To-Be User Journey (Optional Mermaid Flow):** <!-- For multi-step or multi-role workflows, include a concise Mermaid flowchart (e.g., `flowchart LR`) showing the end-to-end user journey; remove or write "N/A — single-step workflow" if not needed. -->
 
 ## 4. Scope
 <!-- Concrete in-scope features and MVP boundaries. -->

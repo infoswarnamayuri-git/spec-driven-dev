@@ -45,7 +45,7 @@ Every rule in `docs/standards/*.md` MUST be objectively verifiable and follow th
 - **Input validation & injection prevention:** Schema validation at all trust boundaries; parameterized queries only (zero string-interpolated SQL/shell commands).
 - **AuthN / AuthZ:** Default-deny authorization checks on every protected route/handler; token/session lifetime and storage rules.
 - **Secrets management:** Zero hardcoded secrets; environment/secret-manager injection only; secret scanning in pre-commit/CI.
-- **Dependency & SAST gates:** Exact dependency-scan and SAST tools, severity thresholds (e.g., fail on High/Critical), and CVE exception/waiver process.
+- **Dependency approval & SAST gates:** Require explicit user or ADR approval before introducing new third-party dependencies (`SEC-NN` / `AGENTS.md`); define exact dependency-scan and SAST tools, severity thresholds (e.g., fail on High/Critical), and CVE exception/waiver process.
 
 ### `docs/standards/git.md` (`GIT-NN`)
 - **Branching model:** Branch naming pattern (e.g., `feat/FR-12-short-slug`, `fix/...`) and protected main branch rules.
@@ -85,7 +85,20 @@ Cover all 7 categories in Step 1 so every standard has a governing ADR:
 - **Brownfield repos:** Inspect existing manifests (`package.json`, `pyproject.toml`, `go.mod`, `Cargo.toml`), linter configs, and CI files to detect already-fixed tooling. Never treat unapproved docs (such as brainstorms or notes) as requirements. Confirm detected tooling with the user and record it in an ADR.
 - **PRD `12. Gaps`:** Surface any unresolved gap affecting architecture in Step 1. Once the user answers, record the resolution in the corresponding `ADR-NNNN` under `## References` (`Resolved PRD Gaps: PRD §12 Gap: <question> -> <decision>`).
 - **Numbering:** Number ADRs sequentially starting at `0001` (`0001-tech-stack.md`, `0002-data-storage.md`, ...). If `docs/adr/` already exists, continue from `max + 1`.
+- **Superseding ADRs (post-review / `M2+`):** Never delete or renumber an existing ADR whose ID is referenced by `docs/standards/*` or `docs/milestones/*`. Append a new sequential `ADR-NNNN` (`Status: Accepted (Supersedes ADR-XXXX)`) and update the replaced ADR's `## Status` to `Superseded by ADR-NNNN`.
 
 ### 1:1 Command Parity & Greenfield Scaffolding
 - Every local verification command in `AGENTS.md` (**Run**, **Test**, **Changed-code coverage**, **Lint**, **Type-check**) must match the exact command and flags run in CI.
 - In **greenfield repos** where manifests or tool configs do not yet exist, include a clear note in `AGENTS.md` stating that the configured commands take effect once Milestone 1 scaffolds the project manifest and tooling.
+
+---
+
+## 5. System Design Guidance (`docs/architecture/system-design.md`)
+
+Once the user approves the ADRs in Step 1, translate those decisions and `docs/prd.md` into `docs/architecture/system-design.md` using `assets/system-design-template.md`:
+
+- **High-Level Architecture (Mermaid `flowchart`):** Show clients, services/modules, data stores, queues, and external integrations, with a component table traced to `ADR-NNNN`, `FR-#`, and `NFR-#`.
+- **Data Model & Storage (Mermaid `erDiagram`):** Define entities, primary/foreign keys, indexes, constraints, and retention/audit rules. (If the system is stateless with no persistence, state `N/A — stateless` explicitly.)
+- **API & Interface Contracts:** Document endpoints, CLI commands, or module/IPC boundaries with authz rules, input validation, response shapes, and error codes.
+- **Key Flows & Failure Handling (Mermaid `sequenceDiagram`):** Visualize the primary happy path and specify non-happy-path behavior (timeouts, retries, idempotency, fallbacks, unauthorized access).
+- **Milestone Scope Map:** Keep `M1` concrete and implementation-ready for `/implement-milestone`'s Zero-Decision Planning; sketch `M2+` boundaries without inventing unapproved PRD features. Later milestones (`M2+`) extend `docs/architecture/system-design.md` during `/implement-milestone` Step 1 if new tables or endpoints are needed.

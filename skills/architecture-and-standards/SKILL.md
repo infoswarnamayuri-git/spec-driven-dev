@@ -1,12 +1,12 @@
 ---
 name: architecture-and-standards
 description: >-
-  Turn an approved PRD (docs/prd.md) into Architecture Decision Records (ADRs), engineering standards, AGENTS.md, and CI quality gates. Use after the PRD is approved, or whenever the user asks to design architecture from docs/prd.md, create ADRs, define coding/testing/security/git standards, generate AGENTS.md, or set up CI enforcement.
+  Turn an approved PRD (docs/prd.md) into Architecture Decision Records (ADRs), a System Design blueprint (docs/architecture/system-design.md), engineering standards, AGENTS.md, and CI quality gates. Use after the PRD is approved, or whenever the user asks to design architecture or system design from docs/prd.md, create ADRs, define coding/testing/security/git standards, generate AGENTS.md, or set up CI enforcement.
 ---
 
 # Architecture and Standards
 
-Translate an approved PRD into explicit architecture decisions, traceable anti-fluff engineering standards, a lean `AGENTS.md`, and automated CI gates—without making unilateral technical choices.
+Translate an approved PRD into explicit architecture decisions, a visual System Design blueprint, traceable anti-fluff engineering standards, a lean `AGENTS.md`, and automated CI gates—without making unilateral technical choices.
 
 ## Before starting
 
@@ -31,24 +31,37 @@ Read `references/standards-and-adr-guide.md` (§3–§4) for the stack-mapping q
 2. For each decision, present **2–3 options** with tradeoffs mapped explicitly to `NFR-#` (and relevant `FR-#`) IDs, plus your **recommendation** and why. Include any unresolved `12. Gaps` items that need the user's answer.
 3. **STOP.** Wait for the user's choice on every decision. Never decide alone.
 
-## Step 2: Write
+## Step 2: System Design (`docs/architecture/system-design.md`)
 
-Before writing, check if `AGENTS.md`, `docs/standards/*`, or CI config already exist; if so, ask before overwriting (or offer to update/version cleanly). If `docs/adr/` already exists, continue sequential numbering from the highest existing `NNNN`.
+Read `references/standards-and-adr-guide.md` (§5) and `assets/system-design-template.md`.
+
+1. Using the approved PRD and the user's chosen decisions from Step 1, draft the System Design covering:
+   - **High-Level Architecture:** Mermaid component/deployment diagram + component responsibilities traced to `ADR-NNNN`, `FR-#`, and `NFR-#`.
+   - **Data Model & Storage:** Mermaid `erDiagram` + entities/tables, PK/FK, indexes, and retention/audit rules (or `N/A — stateless`).
+   - **API & Interface Contracts:** Endpoints, CLI commands, or module/IPC boundaries with authz, input validation, response shapes, and error codes.
+   - **Key Flows & Failure Handling:** Mermaid `sequenceDiagram` for the primary happy path + non-happy-path behavior (timeouts, retries, idempotency, fallbacks).
+   - **Milestone Scope Map:** Concrete `M1` scope and `M2+` boundaries (without inventing unapproved PRD features).
+2. **STOP.** Present the System Design (diagrams, data model, and key contracts) to the user and wait for explicit approval before writing the final files in Step 3.
+
+## Step 3: Write
+
+Before writing, check if `AGENTS.md`, `docs/architecture/system-design.md`, `docs/standards/*`, or CI config already exist; if so, ask before overwriting (or offer to update/version cleanly). If `docs/adr/` already exists, continue sequential numbering from the highest existing `NNNN` and mark any replaced ADR `Status: Superseded by ADR-NNNN` without deleting or renumbering existing ADRs.
 
 Read `references/standards-and-adr-guide.md` and use the templates in `assets/`:
 
 1. **ADRs (`docs/adr/NNNN-title.md`):** Use `assets/adr-template.md` — one file per decision (`0001-...`, `0002-...`, sequential without gaps), including `Status`, `References` (`FR-#` / `NFR-#` and any resolved `12. Gaps`), `Context`, `Decision`, `Alternatives considered`, and `Consequences`.
-2. **Engineering standards:** Use `assets/standards-template.md` and `references/standards-and-adr-guide.md` (§1–§2) to write:
+2. **System Design (`docs/architecture/system-design.md`):** Use `assets/system-design-template.md` reflecting the Step 2 user-approved design with `Status: Approved`.
+3. **Engineering standards:** Use `assets/standards-template.md` and `references/standards-and-adr-guide.md` (§1–§2) to write:
    - `docs/standards/testing.md` (must require `FR-#` linkage in tests)
    - `docs/standards/coding.md`
    - `docs/standards/security.md`
    - `docs/standards/git.md`
    Every rule must use the mandatory anti-fluff format (`### [PREFIX-NN]` heading, concrete pass/fail `Rule:`, `Traces: ADR-NNNN | NFR-#`, and `Enforced by:`).
-3. **`AGENTS.md` (strictly `< 100` lines):** Use `assets/agents-template.md`.
+4. **`AGENTS.md` (strictly `< 100` lines):** Use `assets/agents-template.md`.
    - Enforce **1:1 command parity** between `AGENTS.md` (**Run**, **Test**, **Changed-code coverage**, **Lint**, **Type-check**) and the CI configuration.
    - For **greenfield repos** where manifests/tooling don't exist yet, keep the Milestone 1 scaffolding note in `AGENTS.md` stating that these commands take effect once Milestone 1 scaffolds the project manifest and tooling.
-   - Link to `docs/prd.md`, `docs/adr/`, and `docs/standards/*` without duplicating their contents.
-4. **CI configuration:** Create or update the CI pipeline for the chosen platform (e.g., `.github/workflows/ci.yml`, `.gitlab-ci.yml`, `.circleci/config.yml`) enforcing all 6 gates with 1:1 command parity to `AGENTS.md`:
+   - Link to the active PRD (`docs/prd.md` or `docs/prd-vN.md`), `docs/adr/`, `docs/architecture/system-design.md`, and `docs/standards/*` without duplicating their contents.
+5. **CI configuration:** Create or update the CI pipeline for the chosen platform (e.g., `.github/workflows/ci.yml`, `.gitlab-ci.yml`, `.circleci/config.yml`) enforcing all 6 gates with 1:1 command parity to `AGENTS.md`:
    - Tests
    - Coverage on changed code
    - Lint
@@ -59,7 +72,7 @@ Read `references/standards-and-adr-guide.md` and use the templates in `assets/`:
 ## After writing
 
 1. **Validate the output:** Run `python <skill-dir>/scripts/validate_architecture.py` (pass `--ci-path <path>` if using a non-standard CI file location) and resolve any reported errors before handing off.
-2. Summarize the created ADRs, standards files, `AGENTS.md`, CI gates, and validator result, and confirm readiness to move on to `/implement-milestone`.
+2. Summarize the created ADRs, `docs/architecture/system-design.md`, standards files, `AGENTS.md`, CI gates, and validator result, and confirm readiness to move on to `/implement-milestone`.
 
 ## Rules
 

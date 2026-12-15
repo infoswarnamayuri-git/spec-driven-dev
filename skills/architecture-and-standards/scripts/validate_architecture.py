@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate architecture artifacts: AGENTS.md, docs/adr/*, docs/standards/*, and CI config."""
+"""Validate architecture artifacts: AGENTS.md, docs/adr/*, docs/architecture/system-design.md, docs/standards/*, and CI config."""
 
 import argparse
 import re
@@ -22,6 +22,14 @@ REQUIRED_STANDARDS_FILES = [
     "git.md",
 ]
 
+REQUIRED_SYSTEM_DESIGN_SECTIONS = [
+    "high-level architecture",
+    "data model",
+    "api",
+    "key flows",
+    "milestone scope",
+]
+
 PLACEHOLDER_PATTERNS = [
     re.compile(r"<!--.*?-->", re.DOTALL),
     re.compile(r"\[TODO[^\]]*\]", re.IGNORECASE),
@@ -39,6 +47,16 @@ PLACEHOLDER_PATTERNS = [
     re.compile(r"\[Option [AB]\]"),
     re.compile(r"\[Describe the architectural problem[^\]]*\]"),
     re.compile(r"\[State the chosen option clearly[^\]]*\]"),
+    re.compile(r"\[Project Name\]"),
+    re.compile(r"\[Client / UI\]"),
+    re.compile(r"\[API / App Server\]"),
+    re.compile(r"\[Primary Database\]"),
+    re.compile(r"\[Component Name\]"),
+    re.compile(r"\[Concrete responsibility and boundary\]"),
+    re.compile(r"\[entity_name\]"),
+    re.compile(r"\[e\.g\., POST /api/v1/items\]"),
+    re.compile(r"\[Primary action\]"),
+    re.compile(r"\[Core vertical slice components[^\]]*\]"),
 ]
 
 CI_AUTO_DETECT_FILES = [
@@ -116,7 +134,14 @@ def validate_agents_md(root: Path, errors: list[str]) -> None:
 
     check_placeholders(content, "AGENTS.md", errors)
 
-    for required_link in ("docs/prd.md", "docs/adr/", "docs/standards/"):
+    if not re.search(r"docs/prd(?:-v\d+)?\.md", content):
+        errors.append("AGENTS.md missing reference/link to 'docs/prd.md' (or 'docs/prd-vN.md')")
+
+    for required_link in (
+        "docs/adr/",
+        "docs/architecture/system-design.md",
+        "docs/standards/",
+    ):
         if required_link not in content:
             errors.append(f"AGENTS.md missing reference/link to '{required_link}'")
 
@@ -236,6 +261,37 @@ def validate_standards(root: Path, errors: list[str]) -> None:
             errors.append("docs/standards/testing.md: must require FR-# linkage in tests")
 
 
+def validate_system_design(root: Path, errors: list[str]) -> None:
+    """Validate docs/architecture/system-design.md sections, Mermaid diagram, placeholders, and traces."""
+    design_path = root / "docs" / "architecture" / "system-design.md"
+    label = "docs/architecture/system-design.md"
+    if not design_path.exists():
+        errors.append(f"Missing required file: {design_path}")
+        return
+
+    content = design_path.read_text(encoding="utf-8")
+    if not content.strip():
+        errors.append(f"{label} is empty")
+        return
+
+    check_placeholders(content, label, errors)
+
+    headings = [
+        re.sub(r"^#+\s*", "", line).strip().lower()
+        for line in content.splitlines()
+        if line.startswith("## ")
+    ]
+    for section in REQUIRED_SYSTEM_DESIGN_SECTIONS:
+        if not any(section in heading for heading in headings):
+            errors.append(f"{label}: missing required section matching '## ... {section} ...'")
+
+    if "```mermaid" not in content.lower():
+        errors.append(f"{label}: must include at least one Mermaid diagram (```mermaid)")
+
+    if not TRACE_TAG_PATTERN.search(content) and not FR_LINK_PATTERN.search(content):
+        errors.append(f"{label}: must trace components/contracts to ADR-NNNN, FR-#, or NFR-# IDs")
+
+
 def find_ci_files(root: Path, ci_path_arg: str | None) -> list[Path]:
     """Locate CI configuration files from --ci-path or common CI conventions."""
     if ci_path_arg:
@@ -303,6 +359,7 @@ def validate_architecture(root: Path, ci_path_arg: str | None = None) -> tuple[b
     errors: list[str] = []
     validate_agents_md(root, errors)
     validate_adrs(root, errors)
+    validate_system_design(root, errors)
     validate_standards(root, errors)
     ci_files = validate_ci(root, ci_path_arg, errors)
     return len(errors) == 0, errors, ci_files

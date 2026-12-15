@@ -18,7 +18,7 @@ Always honor the style the user selected at the start:
 
 1. **Business problem & target outcome:** What problem is this solving, why does it matter now, and what changes if it succeeds?
 2. **Users, roles & expectations:** Who uses this directly or indirectly, and what does each role expect in their day-to-day flow?
-3. **Current ("as-is") process & proposed ("to-be") improvement:** What tools/workarounds exist today (spreadsheets, email, WhatsApp, manual steps), what fails, and how does the app measurably improve it?
+3. **Current ("as-is") process, proposed ("to-be") improvement & user journey:** What tools/workarounds exist today (spreadsheets, email, WhatsApp, manual steps), what fails, how does the app measurably improve it, and what is the step-by-step end-to-end user journey (including role handoffs and decision points)?
 4. **Scope (MVP boundaries):** What is the smallest end-to-end flow that delivers value on day one?
 5. **Non-goals:** What tempting features are we explicitly leaving out of v1?
 6. **Scale & performance:** How many users/records/requests per day or month, and what response time actually matters?
@@ -45,7 +45,7 @@ Before writing `docs/project-idea.md`, present this summary and ask the user to 
 
 1. **Problem & Outcome**
 2. **Users & Roles**
-3. **As-Is vs. To-Be Process**
+3. **As-Is vs. To-Be Process & Key User Journey** (include a quick Mermaid flow for multi-step/multi-role workflows)
 4. **MVP Scope & Non-Goals**
 5. **Scale, Data Sensitivity, Compliance & Integrations**
 6. **Success Metrics, Risks & Constraints**

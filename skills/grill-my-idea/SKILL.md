@@ -40,12 +40,12 @@ Sharpen a rough project idea into a complete, user-validated `docs/project-idea.
 
 Before writing `docs/project-idea.md` (unless the user explicitly asks to pause and save partial progress):
 
-1. Present a concise, structured summary of your understanding (see `references/interview-guide.md` §4) covering the business problem, users, as-is vs. to-be process, scope, non-goals, key constraints, and any remaining open questions.
+1. Present a concise, structured summary of your understanding (see `references/interview-guide.md` §4) covering the business problem, users, as-is vs. to-be process (including the end-to-end user journey for multi-step workflows), scope, non-goals, key constraints, and any remaining open questions.
 2. Ask the user to validate the summary and correct any misunderstandings before creating the file.
 
 ## Output: `docs/project-idea.md`
 
-Once validated (or when saving progress on request), read `assets/project-idea-template.md` and write `docs/project-idea.md` (or the approved versioned path) following its exact 11-section structure.
+Once validated (or when saving progress on request), read `assets/project-idea-template.md` and write `docs/project-idea.md` (or the approved versioned path) following its exact 11-section structure (including a Mermaid To-Be User Journey flow in §3 for multi-step or multi-role workflows).
 
 ## After writing
 
