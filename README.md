@@ -88,3 +88,7 @@ Cursor natively supports Agent Skills (`SKILL.md`) in `~/.cursor/skills/` (globa
 - **Per-project:** Copy `spec-driven-dev/skills/*` into `<your-project>/.cursor/skills/` (or `<your-project>/.agents/skills/`).
 
 Once installed, restart Cursor (or open Agent chat) and trigger any stage with `/grill-my-idea`, `/generate-prd`, `/architecture-and-standards`, or `/implement-milestone`, or ask Cursor to run the workflow.
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).

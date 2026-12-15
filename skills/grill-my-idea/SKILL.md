@@ -34,43 +34,21 @@ Sharpen a rough project idea into a complete, user-validated `docs/project-idea.
 
 - **One question at a time:** Never batch multiple questions in one turn—asking one at a time keeps answers thoughtful and avoids overwhelming the user.
 - **Respect the chosen questioning style:** If the user chose **With recommendations** (or **Hybrid** for scoping/NFRs), include a recommended answer or concrete options; if **Open-ended**, ask without pre-filled recommendations.
-- **Core areas to cover:**
-  1. Business problem & target outcome
-  2. Target users, roles & expectations
-  3. Current ("as-is") process & proposed ("to-be") improvement
-  4. In-scope features / MVP boundaries
-  5. Non-goals (explicitly out of scope)
-  6. Scale & performance expectations
-  7. Data sensitivity & privacy
-  8. Compliance / regulatory requirements
-  9. Integrations & external dependencies
-  10. Success metrics
-  11. Assumptions, risks & constraints (including challenged assumptions and edge cases)
+- **Reference guide:** Read `references/interview-guide.md` for style examples, probing questions across all 11 core areas, and how to challenge vague claims.
 
 ## Pre-write validation gate
 
 Before writing `docs/project-idea.md` (unless the user explicitly asks to pause and save partial progress):
 
-1. Present a concise, structured summary of your understanding covering the business problem, users, as-is vs. to-be process, scope, non-goals, key constraints, and any remaining open questions.
+1. Present a concise, structured summary of your understanding (see `references/interview-guide.md` §4) covering the business problem, users, as-is vs. to-be process, scope, non-goals, key constraints, and any remaining open questions.
 2. Ask the user to validate the summary and correct any misunderstandings before creating the file.
 
 ## Output: `docs/project-idea.md`
 
-Once validated (or when saving progress on request), write `docs/project-idea.md` (or the approved versioned path) with these sections in order:
-
-1. **Overview & problem statement**
-2. **Users and roles**
-3. **Current process & proposed improvement** — as-is workflow, pain points, and how the application improves it
-4. **Scope**
-5. **Non-goals**
-6. **Scale & performance**
-7. **Integrations and data sensitivity**
-8. **Compliance**
-9. **Success metrics**
-10. **Assumptions, risks, and constraints**
-11. **Open questions** — write `None` when all questions are resolved; otherwise list remaining unresolved items so downstream steps (like `/generate-prd`) know what still blocks a PRD.
+Once validated (or when saving progress on request), read `assets/project-idea-template.md` and write `docs/project-idea.md` (or the approved versioned path) following its exact 11-section structure.
 
 ## After writing
 
-- Summarize what was captured and confirm whether the user is ready to move on to `/generate-prd` (or resolve any remaining open questions first).
-- Do not start PRD generation, architecture, or code automatically.
+1. **Validate the output:** Run `python <skill-dir>/scripts/validate_project_idea.py <output-path>` to verify all 11 sections are present in order, no template placeholders remain, and the `Open questions` gate status (`READY_FOR_PRD` vs. `BLOCKED_BY_OPEN_QUESTIONS`) is reported accurately.
+2. Summarize what was captured and confirm whether the user is ready to move on to `/generate-prd` (or resolve any remaining open questions first).
+3. Do not start PRD generation, architecture, or code automatically.
