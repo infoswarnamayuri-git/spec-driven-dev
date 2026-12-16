@@ -18,3 +18,12 @@ Thumbs.db
 *.swo
 .vscode/
 .idea/
+
+# Node, VitePress & Cloudflare
+node_modules/
+docs/.vitepress/dist/
+docs/.vitepress/cache/
+.cloudflare/
+.wrangler/
+.dev.vars*
+.env*
