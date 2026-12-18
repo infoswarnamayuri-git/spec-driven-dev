@@ -73,6 +73,7 @@ export default defineConfig({
           { text: "/generate-prd", link: "/skills/generate-prd" },
           { text: "/architecture-and-standards", link: "/skills/architecture-and-standards" },
           { text: "/implement-milestone", link: "/skills/implement-milestone" },
+          { text: "/code-review", link: "/skills/code-review" },
         ],
       },
     ],

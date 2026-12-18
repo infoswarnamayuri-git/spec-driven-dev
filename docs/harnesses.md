@@ -48,7 +48,7 @@ Claude Code discovers [Agent Skills](https://docs.anthropic.com/en/docs/claude-c
   ```
 - **Per-project:** Copy `spec-driven-dev/skills/*` into `<your-project>/.claude/skills/`.
 
-Invoke any stage in Claude Code using `/spec-status`, `/grill-my-idea`, `/generate-prd`, `/architecture-and-standards`, or `/implement-milestone`.
+Invoke any stage in Claude Code using `/spec-status`, `/grill-my-idea`, `/generate-prd`, `/architecture-and-standards`, `/implement-milestone`, or `/code-review`.
 
 ### Cursor
 
@@ -66,11 +66,11 @@ Cursor discovers Agent Skills (`SKILL.md`) in `~/.cursor/skills/` (global), `.cu
   ```
 - **Per-project:** Copy `spec-driven-dev/skills/*` into `<your-project>/.cursor/skills/` or `<your-project>/.agents/skills/`.
 
-Restart Cursor (or open Agent chat) and trigger any stage with `/spec-status`, `/grill-my-idea`, `/generate-prd`, `/architecture-and-standards`, or `/implement-milestone`.
+Restart Cursor (or open Agent chat) and trigger any stage with `/spec-status`, `/grill-my-idea`, `/generate-prd`, `/architecture-and-standards`, `/implement-milestone`, or `/code-review`.
 
 ### Other Agent Skills Hosts (Codex, etc.)
 
-Any assistant that supports the Agent Skills directory convention (such as `.agents/skills/`) can load `spec-driven-dev/skills/*`. Copy the five skill folders into your host's skills directory and invoke them by skill name or natural language.
+Any assistant that supports the Agent Skills directory convention (such as `.agents/skills/`) can load `spec-driven-dev/skills/*`. Copy the skill folders into your host's skills directory and invoke them by skill name or natural language.
 
 ## Host Capability Notes
 
@@ -79,4 +79,4 @@ Any assistant that supports the Agent Skills directory convention (such as `.age
 | **Core 4-stage pipeline & `/spec-status`** | File read/write + shell command execution | Works across Antigravity, Claude Code, Cursor, and Codex. |
 | **Deterministic gate validators** | Python 3.10+ (`python`) | Runs offline with zero third-party packages. |
 | **Write Allowlist git boundary check** | `git` CLI in a git repo | Falls back with a warning if the project is not yet a git repository (`NO_GIT`) or has no commits (`INITIAL_COMMIT`). |
-| **Optional Goldfish zero-context reviews** | Host support for spawning isolated subagents | Used optionally in `/generate-prd` and `/implement-milestone`. Hosts without subagents still run all human gates and Python validators normally. |
+| **Optional Goldfish & parallel `/code-review` subagents** | Host support for spawning isolated subagents | Used optionally in `/generate-prd`, `/implement-milestone`, and `/code-review`. Hosts without subagents still run all human gates, Python scripts, and two-axis review passes sequentially. |

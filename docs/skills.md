@@ -27,6 +27,12 @@ Deliver one vertical-slice Milestone at a time with Zero-Decision planning, Writ
 
 - [`/implement-milestone`](skills/implement-milestone.md) — Plan (`docs/milestones/m#-plan.md`), implement via `RED -> GREEN -> REFACTOR`, and verify (`docs/milestones/m#-verification.md`) a single Milestone (`M#`).
 
+## Post-Milestone Review
+
+Perform a two-axis diff review against project standards, security rules, ADRs, System Design contracts, and `FR-#` / `AC-X.Y` requirements before merging or starting the next slice.
+
+- [`/code-review`](skills/code-review.md) — Read-only two-axis review (`Standards & Security` vs. `Spec & Architecture`) with automatic `Baseline` and Write Allowlist delta detection.
+
 ---
 
 See [Workflow & Quality Gates](workflow.md) for how the gates, validators, Goldfish reviews, and post-review iteration loop fit together.

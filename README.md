@@ -152,7 +152,13 @@ Start from a greenfield idea—or run `/spec-status` in an existing project to j
    ```
    Creates a Zero-Decision `docs/milestones/m1-plan.md` with an explicit **Write Allowlist**, waits for approval, builds via `RED -> GREEN -> REFACTOR`, runs the **5-Step Fresh Verification Gate**, and outputs `docs/milestones/m1-verification.md` (`Gate Verdict: READY_FOR_CODE_REVIEW`).
 
-5. **Check status anytime**
+5. **Review delivered changes against specs & standards**
+   ```text
+   /code-review
+   ```
+   Auto-resolves the milestone `Baseline` SHA and Write Allowlist, then runs a two-axis review (**Standards & Security** vs. **Spec & Architecture**) and outputs `APPROVED` or `CHANGES_REQUESTED`.
+
+6. **Check status anytime**
    ```text
    /spec-status
    ```
@@ -167,10 +173,11 @@ Start from a greenfield idea—or run `/spec-status` in an existing project to j
 | [`/generate-prd`](skills/generate-prd/SKILL.md) | Strictly sourced PRD with Key User Journeys (§5), testable `FR-#` / `NFR-#` IDs, `v2+` ID preservation, and explicit `Gaps` | `docs/prd.md` | [Docs](docs/skills/generate-prd.md) |
 | [`/architecture-and-standards`](skills/architecture-and-standards/SKILL.md) | 7-category ADR options, Mermaid System Design (`erDiagram`, contracts, flows), anti-fluff standards, `<100`-line `AGENTS.md`, and 6 CI gates | `docs/adr/`, `docs/architecture/system-design.md`, `docs/standards/`, `AGENTS.md`, CI | [Docs](docs/skills/architecture-and-standards.md) |
 | [`/implement-milestone`](skills/implement-milestone/SKILL.md) | Thin-vertical-slice Zero-Decision plan, Write Allowlist, strict TDD with `FR-#` linkage, and 5-Step Fresh Verification | Tested code + `m#-plan.md` + `m#-verification.md` | [Docs](docs/skills/implement-milestone.md) |
+| [`/code-review`](skills/code-review/SKILL.md) *(review)* | Two-axis diff review (`Standards & Security` vs. `Spec & Architecture`) with auto-detected `Baseline` and Write Allowlist checks | Two-axis report (`APPROVED` / `CHANGES_REQUESTED`) | [Docs](docs/skills/code-review.md) |
 
 ## Iterating After Milestone Review
 
-Once `/implement-milestone` finishes with `Gate Verdict: READY_FOR_CODE_REVIEW` and you run your host's code-review step (such as an external `/code-review <baseline>` skill or `git diff <baseline>..HEAD`) and validate the delivered slice with users or stakeholders, choose the matching path without breaking requirement traceability:
+Once `/implement-milestone` finishes with `Gate Verdict: READY_FOR_CODE_REVIEW`, run [`/code-review`](skills/code-review/SKILL.md) (`git diff <baseline>..HEAD`) and validate the delivered slice with users or stakeholders, then choose the matching path without breaking requirement traceability:
 
 - **In-scope fixes or polish:** Address review findings on the current milestone branch (updating `docs/milestones/m#-plan.md` and its Write Allowlist if new files are needed), then re-run the 5-Step Fresh Verification Gate and `validate_milestone.py verify`.
 - **Next planned milestone (`M2+`, unchanged scope):** Run `/implement-milestone` for the next milestone in `docs/prd.md` §11. If `M2+` introduces new entities or endpoints, propose the `docs/architecture/system-design.md` extension during Step 1 for approval and include it in the Write Allowlist.
@@ -183,7 +190,7 @@ See [Workflow & Quality Gates](docs/workflow.md#iterating-after-milestone-review
 
 - [Getting Started](docs/getting-started.md) — philosophy, prerequisites, and target repository artifact layout.
 - [Workflow & Quality Gates](docs/workflow.md) — all 4 stages, validator commands, Goldfish reviews, and `v2` / `M2+` iteration rules.
-- [Skills Reference](docs/skills.md) — directory of all 5 skills and when to use each.
+- [Skills Reference](docs/skills.md) — directory of all 6 skills and when to use each.
 - [Installation & Host Setup](docs/harnesses.md) — setup instructions and capability matrix for Antigravity, Claude Code, Cursor, and Codex.
 
 ## Contribute

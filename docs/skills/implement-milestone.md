@@ -29,7 +29,7 @@ Plan, execute, and verify one thin-vertical-slice Milestone (`M#`) from `docs/pr
   python <plugin-dir>/skills/implement-milestone/scripts/validate_milestone.py verify docs/milestones/m#-plan.md --report docs/milestones/m#-verification.md --root . --base <baseline>
   ```
   *(Add `--strict-allowlist` to treat any out-of-allowlist file as a hard error.)*
-- Hands off with a recommendation to run an external/host code review against `<baseline>` (such as `/code-review <baseline>` or `git diff <baseline>..HEAD`).
+- Hands off with a recommendation to run [`/code-review`](code-review.md) against `<baseline>` (`git diff <baseline>..HEAD`).
 
 ## When to use it
 

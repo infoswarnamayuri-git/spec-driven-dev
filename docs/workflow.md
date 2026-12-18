@@ -66,7 +66,7 @@ If your AI host does not support isolated subagents, the deterministic validator
 
 ## Iterating After Milestone Review
 
-Once `/implement-milestone` finishes with `Gate Verdict: READY_FOR_CODE_REVIEW` and you run your host's code-review step (such as an optional external `/code-review <baseline>` skill or manual `git diff <baseline>..HEAD` review) and validate the delivered slice with stakeholders, choose the matching path without breaking requirement or audit traceability:
+Once `/implement-milestone` finishes with `Gate Verdict: READY_FOR_CODE_REVIEW`, run [`/code-review`](skills/code-review.md) (or `git diff <baseline>..HEAD`) and validate the delivered slice with stakeholders, then choose the matching path without breaking requirement or audit traceability:
 
 1. **In-scope fixes or polish:** Address review or QA findings on the current milestone branch (updating `docs/milestones/m#-plan.md` and its Write Allowlist if new files are needed), then re-run the 5-Step Fresh Verification Gate and `validate_milestone.py verify`.
 2. **Next planned milestone (`M2+`, unchanged PRD):** Run `/implement-milestone` for the next milestone in `docs/prd.md` §11. If `M2+` adds new entities, tables, or endpoints, propose the `docs/architecture/system-design.md` extension during Step 1 for approval and include `docs/architecture/system-design.md` in the Write Allowlist.

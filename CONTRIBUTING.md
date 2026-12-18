@@ -18,6 +18,7 @@ spec-driven-dev/
 │   ├── generate-prd/           # Stage 2: Traceable PRD + validate_prd.py
 │   ├── architecture-and-standards/  # Stage 3: ADRs, System Design, Standards, CI + validate_architecture.py
 │   ├── implement-milestone/    # Stage 4: Thin-slice TDD + validate_milestone.py
+│   ├── code-review/            # Review: Two-axis diff review + prepare_review.py
 │   └── spec-status/            # Utility: Read-only pipeline inspector + spec_status.py
 ├── LICENSE
 ├── plugin.json
@@ -42,7 +43,8 @@ python -m py_compile \
   skills/grill-my-idea/scripts/validate_project_idea.py \
   skills/generate-prd/scripts/validate_prd.py \
   skills/architecture-and-standards/scripts/validate_architecture.py \
-  skills/implement-milestone/scripts/validate_milestone.py
+  skills/implement-milestone/scripts/validate_milestone.py \
+  skills/code-review/scripts/prepare_review.py
 ```
 
 Verify each CLI entrypoint runs cleanly:
@@ -53,6 +55,7 @@ python skills/grill-my-idea/scripts/validate_project_idea.py --help
 python skills/generate-prd/scripts/validate_prd.py --help
 python skills/architecture-and-standards/scripts/validate_architecture.py --help
 python skills/implement-milestone/scripts/validate_milestone.py --help
+python skills/code-review/scripts/prepare_review.py --help
 ```
 
 If you modify a template (`skills/*/assets/*.md`) or a validator (`skills/*/scripts/*.py`), test the validator against both:

@@ -8,7 +8,8 @@
   "suggestedPrompts": [
     "Check spec-driven project status and recommend the next stage",
     "Interview me to turn my rough idea into docs/project-idea.md",
-    "Plan and implement Milestone 1 from docs/prd.md using TDD"
+    "Plan and implement Milestone 1 from docs/prd.md using TDD",
+    "Review the current milestone changes against specs and standards"
   ],
   "author": {
     "name": "Sasi Kumar",
@@ -23,6 +24,7 @@
     "architecture",
     "adr",
     "tdd",
+    "code-review",
     "workflow"
   ]
 }

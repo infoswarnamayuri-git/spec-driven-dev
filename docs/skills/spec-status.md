@@ -17,7 +17,7 @@ Start with `/spec-status` whenever you return to a project, onboard onto an exis
 
 ## What you get
 
-A concise terminal summary (or `--json` payload) showing each stage's status, any validation errors, and the single recommended next command (`/grill-my-idea`, `/generate-prd`, `/architecture-and-standards`, `/implement-milestone M#`, or an external/host `/code-review <baseline>` review once all milestones pass).
+A concise terminal summary (or `--json` payload) showing each stage's status, any validation errors, and the single recommended next command (`/grill-my-idea`, `/generate-prd`, `/architecture-and-standards`, `/implement-milestone M#`, or [`/code-review`](code-review.md) once milestones pass verification).
 
 ```text
 Spec-Driven Status (/path/to/your-project)
