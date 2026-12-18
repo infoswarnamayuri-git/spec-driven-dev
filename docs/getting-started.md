@@ -2,6 +2,9 @@
 
 `spec-driven-dev` is an open-source, gated 4-stage workflow plugin for AI coding assistants. It turns a rough idea or brainstorm into a validated Product Requirements Document, explicit Architecture Decision Records, a visual System Design blueprint, anti-fluff engineering standards, CI gates, and TDD-verified vertical slices—with **human sign-off** and **deterministic validation scripts** at every gate.
 
+#update 
+ Spec-driven development also helps mindful usage of tokens and thereby maintaining costs at optimal usage. As an AI engineer, we should also be mindful of claude agent usage per se simple task Haiku or Sonnet could attend to while complex task might require opus or Fable.
+
 ## Why Spec-Driven Development?
 
 When you ask an AI coding assistant to jump straight from a prompt into application code, three failures happen reliably:
