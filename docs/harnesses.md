@@ -30,7 +30,7 @@ Copy the full plugin directory into your global Antigravity plugins folder:
   Copy-Item -Recurse -Force spec-driven-dev "$env:USERPROFILE\.gemini\config\plugins\spec-driven-dev"
   ```
 
-The plugin loads automatically on the next turn. Invoke skills via `/spec-status`, `/grill-my-idea`, `/generate-prd`, `/architecture-and-standards`, or `/implement-milestone` (or via natural language).
+The plugin loads automatically on the next turn. Invoke skills via `/sdd-status`, `/sdd-discover`, `/sdd-prd`, `/sdd-architecture`, `/sdd-implement`, or `/sdd-code-review` (or via natural language).
 
 ### Claude Code
 
@@ -48,7 +48,7 @@ Claude Code discovers [Agent Skills](https://docs.anthropic.com/en/docs/claude-c
   ```
 - **Per-project:** Copy `spec-driven-dev/skills/*` into `<your-project>/.claude/skills/`.
 
-Invoke any stage in Claude Code using `/spec-status`, `/grill-my-idea`, `/generate-prd`, `/architecture-and-standards`, `/implement-milestone`, or `/code-review`.
+Invoke any stage in Claude Code using `/sdd-status`, `/sdd-discover`, `/sdd-prd`, `/sdd-architecture`, `/sdd-implement`, or `/sdd-code-review`.
 
 ### Cursor
 
@@ -66,7 +66,7 @@ Cursor discovers Agent Skills (`SKILL.md`) in `~/.cursor/skills/` (global), `.cu
   ```
 - **Per-project:** Copy `spec-driven-dev/skills/*` into `<your-project>/.cursor/skills/` or `<your-project>/.agents/skills/`.
 
-Restart Cursor (or open Agent chat) and trigger any stage with `/spec-status`, `/grill-my-idea`, `/generate-prd`, `/architecture-and-standards`, `/implement-milestone`, or `/code-review`.
+Restart Cursor (or open Agent chat) and trigger any stage with `/sdd-status`, `/sdd-discover`, `/sdd-prd`, `/sdd-architecture`, `/sdd-implement`, or `/sdd-code-review`.
 
 ### Other Agent Skills Hosts (Codex, etc.)
 
@@ -76,7 +76,30 @@ Any assistant that supports the Agent Skills directory convention (such as `.age
 
 | Capability | Requirement | Notes |
 | :--- | :--- | :--- |
-| **Core 4-stage pipeline & `/spec-status`** | File read/write + shell command execution | Works across Antigravity, Claude Code, Cursor, and Codex. |
+| **Core 4-stage pipeline & `/sdd-status`** | File read/write + shell command execution | Works across Antigravity, Claude Code, Cursor, and Codex. |
 | **Deterministic gate validators** | Python 3.10+ (`python`) | Runs offline with zero third-party packages. |
 | **Write Allowlist git boundary check** | `git` CLI in a git repo | Falls back with a warning if the project is not yet a git repository (`NO_GIT`) or has no commits (`INITIAL_COMMIT`). |
-| **Optional Goldfish & parallel `/code-review` subagents** | Host support for spawning isolated subagents | Used optionally in `/generate-prd`, `/implement-milestone`, and `/code-review`. Hosts without subagents still run all human gates, Python scripts, and two-axis review passes sequentially. |
+| **Optional Goldfish & parallel `/sdd-code-review` subagents** | Host support for spawning isolated subagents | Used optionally in `/sdd-prd`, `/sdd-implement`, and `/sdd-code-review`. Hosts without subagents still run all human gates, Python scripts, and two-axis review passes sequentially. |
+
+## Upgrading from `v1.x`
+
+`v2.0.0` standardized all 6 skills with the `sdd-` prefix (`sdd-status`, `sdd-discover`, `sdd-prd`, `sdd-architecture`, `sdd-implement`, `sdd-code-review`). Existing project artifacts under `docs/` and `AGENTS.md` remain 100% compatible.
+
+When upgrading an existing installation, remove the legacy unprefixed folders before copying `v2.0.0` so duplicate skills do not remain:
+
+- **Antigravity:** Remove `~/.gemini/config/plugins/spec-driven-dev` before copying the updated plugin directory.
+- **Claude Code / Cursor (macOS/Linux):**
+  ```bash
+  rm -rf ~/.claude/skills/{spec-status,grill-my-idea,generate-prd,architecture-and-standards,implement-milestone,code-review}
+  # (or ~/.cursor/skills/ / .agents/skills/)
+  ```
+- **Claude Code / Cursor (Windows PowerShell):**
+  ```powershell
+  Remove-Item -Recurse -Force -ErrorAction SilentlyContinue `
+    "$env:USERPROFILE\.claude\skills\spec-status", `
+    "$env:USERPROFILE\.claude\skills\grill-my-idea", `
+    "$env:USERPROFILE\.claude\skills\generate-prd", `
+    "$env:USERPROFILE\.claude\skills\architecture-and-standards", `
+    "$env:USERPROFILE\.claude\skills\implement-milestone", `
+    "$env:USERPROFILE\.claude\skills\code-review"
+  ```

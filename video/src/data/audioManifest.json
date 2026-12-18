@@ -1,0 +1,56 @@
+{
+  "fps": 30,
+  "transitionFrames": 15,
+  "totalFrames": 2926,
+  "totalSeconds": 97.53,
+  "scenes": {
+    "hook": {
+      "audioFile": "audio/scene_1_hook.mp3",
+      "audioDurationSec": 8.28,
+      "durationInFrames": 282,
+      "caption": "Asking an AI coding agent to build from a one-line prompt leads to silent assumptions, dependency drift, and untestable code."
+    },
+    "brand": {
+      "audioFile": "audio/scene_2_brand.mp3",
+      "audioDurationSec": 11.352,
+      "durationInFrames": 374,
+      "caption": "Spec-Driven Development turns rough ideas into traced, TDD-verified code across Antigravity, Claude Code, and Cursor, with human sign-off at every gate."
+    },
+    "idea": {
+      "audioFile": "audio/scene_3_idea.mp3",
+      "audioDurationSec": 11.496,
+      "durationInFrames": 378,
+      "caption": "Stage one: SDD Discover interviews you one question at a time as a PM and BA, maps your to-be user journey, and blocks progress until open questions are resolved."
+    },
+    "prd": {
+      "audioFile": "audio/scene_4_prd.mp3",
+      "audioDurationSec": 12.216,
+      "durationInFrames": 400,
+      "caption": "Stage two: SDD PRD converts only that approved idea into numbered functional and non-functional requirements, thin vertical milestones, and an optional zero-context Goldfish review."
+    },
+    "arch": {
+      "audioFile": "audio/scene_5_arch.mp3",
+      "audioDurationSec": 14.328,
+      "durationInFrames": 463,
+      "caption": "Stage three, SDD Architecture, puts you in charge of every decision across seven categories, generates a visual Mermaid system design and ERD, and locks anti-fluff standards with one-to-one CI parity."
+    },
+    "milestone": {
+      "audioFile": "audio/scene_6_milestone.mp3",
+      "audioDurationSec": 13.032,
+      "durationInFrames": 424,
+      "caption": "Stage four, SDD Implement, builds one vertical milestone at a time: zero-decision plans, a strict file Write Allowlist, test-first TDD linked to requirement IDs, and fresh verification."
+    },
+    "review": {
+      "audioFile": "audio/scene_7_review.mp3",
+      "audioDurationSec": 10.584,
+      "durationInFrames": 351,
+      "caption": "Then SDD Code Review audits the diff across two independent axes\u2014Standards and Security separately from Spec and Architecture\u2014so neither masks the other."
+    },
+    "cta": {
+      "audioFile": "audio/scene_8_cta.mp3",
+      "audioDurationSec": 10.536,
+      "durationInFrames": 359,
+      "caption": "Evolving to v2 preserves shipped IDs, and SDD Status always shows your next gate. Explore the docs at spec-driven-dev dot bredgetech dot com today."
+    }
+  }
+}

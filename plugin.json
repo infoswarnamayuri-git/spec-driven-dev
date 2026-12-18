@@ -2,14 +2,14 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "spec-driven-dev",
   "displayName": "Spec-Driven Development",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Gated 4-stage workflow turning rough ideas into traceable PRDs, ADRs, system design, engineering standards, CI gates, and TDD-verified code.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
-    "Check spec-driven project status and recommend the next stage",
-    "Interview me to turn my rough idea into docs/project-idea.md",
-    "Plan and implement Milestone 1 from docs/prd.md using TDD",
-    "Review the current milestone changes against specs and standards"
+    "Run /sdd-status to inspect project stage readiness",
+    "Run /sdd-discover to turn my rough idea into docs/project-idea.md",
+    "Run /sdd-implement M1 from docs/prd.md using TDD",
+    "Run /sdd-code-review against specs and standards"
   ],
   "author": {
     "name": "Sasi Kumar",

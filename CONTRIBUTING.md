@@ -14,12 +14,12 @@ spec-driven-dev/
 │   ├── skills.md
 │   └── skills/                 # Individual skill reference pages
 ├── skills/                     # Installable Agent Skills
-│   ├── grill-my-idea/          # Stage 1: PM/BA interview + validate_project_idea.py
-│   ├── generate-prd/           # Stage 2: Traceable PRD + validate_prd.py
-│   ├── architecture-and-standards/  # Stage 3: ADRs, System Design, Standards, CI + validate_architecture.py
-│   ├── implement-milestone/    # Stage 4: Thin-slice TDD + validate_milestone.py
-│   ├── code-review/            # Review: Two-axis diff review + prepare_review.py
-│   └── spec-status/            # Utility: Read-only pipeline inspector + spec_status.py
+│   ├── sdd-discover/           # Stage 1: PM/BA interview + validate_project_idea.py
+│   ├── sdd-prd/                # Stage 2: Traceable PRD + validate_prd.py
+│   ├── sdd-architecture/       # Stage 3: ADRs, System Design, Standards, CI + validate_architecture.py
+│   ├── sdd-implement/          # Stage 4: Thin-slice TDD + validate_milestone.py
+│   ├── sdd-code-review/        # Review: Two-axis diff review + prepare_review.py
+│   └── sdd-status/             # Utility: Read-only pipeline inspector + spec_status.py
 ├── LICENSE
 ├── plugin.json
 └── README.md
@@ -39,23 +39,23 @@ Run syntax compilation and CLI checks across all scripts before submitting chang
 
 ```bash
 python -m py_compile \
-  skills/spec-status/scripts/spec_status.py \
-  skills/grill-my-idea/scripts/validate_project_idea.py \
-  skills/generate-prd/scripts/validate_prd.py \
-  skills/architecture-and-standards/scripts/validate_architecture.py \
-  skills/implement-milestone/scripts/validate_milestone.py \
-  skills/code-review/scripts/prepare_review.py
+  skills/sdd-status/scripts/spec_status.py \
+  skills/sdd-discover/scripts/validate_project_idea.py \
+  skills/sdd-prd/scripts/validate_prd.py \
+  skills/sdd-architecture/scripts/validate_architecture.py \
+  skills/sdd-implement/scripts/validate_milestone.py \
+  skills/sdd-code-review/scripts/prepare_review.py
 ```
 
 Verify each CLI entrypoint runs cleanly:
 
 ```bash
-python skills/spec-status/scripts/spec_status.py --root .
-python skills/grill-my-idea/scripts/validate_project_idea.py --help
-python skills/generate-prd/scripts/validate_prd.py --help
-python skills/architecture-and-standards/scripts/validate_architecture.py --help
-python skills/implement-milestone/scripts/validate_milestone.py --help
-python skills/code-review/scripts/prepare_review.py --help
+python skills/sdd-status/scripts/spec_status.py --root .
+python skills/sdd-discover/scripts/validate_project_idea.py --help
+python skills/sdd-prd/scripts/validate_prd.py --help
+python skills/sdd-architecture/scripts/validate_architecture.py --help
+python skills/sdd-implement/scripts/validate_milestone.py --help
+python skills/sdd-code-review/scripts/prepare_review.py --help
 ```
 
 If you modify a template (`skills/*/assets/*.md`) or a validator (`skills/*/scripts/*.py`), test the validator against both:

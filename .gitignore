@@ -19,6 +19,12 @@ Thumbs.db
 .vscode/
 .idea/
 
+# Remotion promo video dependencies & rendered outputs
+video/node_modules/
+video/out/
+video/.remotion/
+docs/public/*.mp4
+
 # Node, VitePress & Cloudflare
 node_modules/
 docs/.vitepress/dist/

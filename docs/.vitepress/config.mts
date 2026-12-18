@@ -68,12 +68,12 @@ export default defineConfig({
       {
         text: "Skills Reference",
         items: [
-          { text: "/spec-status", link: "/skills/spec-status" },
-          { text: "/grill-my-idea", link: "/skills/grill-my-idea" },
-          { text: "/generate-prd", link: "/skills/generate-prd" },
-          { text: "/architecture-and-standards", link: "/skills/architecture-and-standards" },
-          { text: "/implement-milestone", link: "/skills/implement-milestone" },
-          { text: "/code-review", link: "/skills/code-review" },
+          { text: "/sdd-status", link: "/skills/sdd-status" },
+          { text: "/sdd-discover", link: "/skills/sdd-discover" },
+          { text: "/sdd-prd", link: "/skills/sdd-prd" },
+          { text: "/sdd-architecture", link: "/skills/sdd-architecture" },
+          { text: "/sdd-implement", link: "/skills/sdd-implement" },
+          { text: "/sdd-code-review", link: "/skills/sdd-code-review" },
         ],
       },
     ],

@@ -20,12 +20,12 @@ hero:
       link: https://github.com/sasi86/spec-driven-dev
 
 features:
-  - title: "1. Discovery Interview (/grill-my-idea)"
+  - title: "1. Discovery Interview (/sdd-discover)"
     details: "One-question-at-a-time PM/BA interview that maps As-Is vs. To-Be flows and gates on zero open questions."
-  - title: "2. Strictly Sourced PRD (/generate-prd)"
+  - title: "2. Strictly Sourced PRD (/sdd-prd)"
     details: "Behavioral-altitude PRD with FR-#, NFR-#, US-#, Given/When/Then criteria, and M1..Mn vertical slices."
-  - title: "3. Architecture & Standards (/architecture-and-standards)"
+  - title: "3. Architecture & Standards (/sdd-architecture)"
     details: "Tradeoff-backed ADRs across 7 categories, visual Mermaid System Design, anti-fluff standards, <100-line AGENTS.md, and 6 CI gates."
-  - title: "4. Thin-Slice TDD (/implement-milestone)"
+  - title: "4. Thin-Slice TDD (/sdd-implement)"
     details: "Zero-Decision slice plans, strict Write Allowlist enforcement, RED -> GREEN -> REFACTOR TDD, and 5-Step Fresh Verification."
 ---

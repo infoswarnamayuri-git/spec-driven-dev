@@ -15,7 +15,7 @@ When you ask an AI coding assistant to jump straight from a prompt into applicat
 ## Prerequisites
 
 - A supported AI coding host: **Antigravity**, **Claude Code**, **Cursor**, or an [Agent Skills](https://agentskills.io)-compatible harness (see [Harnesses & Installation](harnesses.md)).
-- **Python 3.10+** (standard library only—no `pip install` needed) to run the gate validators and `/spec-status`.
+- **Python 3.10+** (standard library only—no `pip install` needed) to run the gate validators and `/sdd-status`.
 - **Git** (recommended) for baseline SHA tracking, branch discipline, and Write Allowlist diff checks during milestone verification.
 
 ## Pipeline at a Glance
@@ -23,20 +23,28 @@ When you ask an AI coding assistant to jump straight from a prompt into applicat
 ```text
 rough idea / brainstorm.md
    │
-   ▼  /grill-my-idea         (Gate: Open questions == None -> READY_FOR_PRD)
+   ▼  /sdd-discover          (Gate: Open questions == None -> READY_FOR_PRD)
 docs/project-idea.md
    │
-   ▼  /generate-prd          (Gate: 12. Gaps == None -> READY_FOR_ARCHITECTURE)
+   ▼  /sdd-prd               (Gate: 12. Gaps == None -> READY_FOR_ARCHITECTURE)
 docs/prd.md
    │
-   ▼  /architecture-and-standards  (Gate: User chooses every ADR & approves System Design)
+   ▼  /sdd-architecture      (Gate: User chooses every ADR & approves System Design)
 docs/adr/ + docs/architecture/system-design.md + docs/standards/ + AGENTS.md + CI config
    │
-   ▼  /implement-milestone   (Gate: Approved m#-plan.md + TDD + 5-Step Fresh Verification)
+   ▼  /sdd-implement         (Gate: Approved m#-plan.md + TDD + 5-Step Fresh Verification)
 Tested vertical slice + docs/milestones/m#-verification.md
+   │
+   ▼  /sdd-code-review       (Two-Axis Review: Standards & Security vs. Spec & Architecture)
+APPROVED / CHANGES_REQUESTED
 ```
 
-Use [`/spec-status`](skills/spec-status.md) at any time to inspect all four stages in a repository without modifying any files and see which command comes next.
+Use [`/sdd-status`](skills/sdd-status.md) at any time to inspect all four stages in a repository without modifying any files and see which command comes next.
+
+<!-- Video asset hosted on GitHub Releases v2.0.0 so Cloudflare Workers Builds serves it cleanly without committing MP4 binaries. -->
+<p align="center">
+  <video src="https://github.com/sasi86/spec-driven-dev/releases/download/v2.0.0/spec-driven-dev-promo.mp4" poster="/promo-poster.png" controls preload="metadata" style="width: 100%; max-width: 860px; border-radius: 12px; display: block; margin: 20px auto;"></video>
+</p>
 
 ## Project Artifact Layout
 
@@ -66,7 +74,7 @@ your-project/
 
 ## Choose Your Starting Point
 
-- **Starting from a rough idea or brainstorm notes:** Run [`/grill-my-idea`](skills/grill-my-idea.md) and choose your preferred interview style (*With recommendations*, *Open-ended*, or *Hybrid*).
-- **Already have an approved `docs/project-idea.md`:** Run [`/generate-prd`](skills/generate-prd.md) to produce a strictly sourced `docs/prd.md`.
-- **Returning to an existing repo:** Run [`/spec-status`](skills/spec-status.md) (or `python <plugin-dir>/skills/spec-status/scripts/spec_status.py --root .`) to inspect existing artifacts, detect blockers, and get the exact next command.
+- **Starting from a rough idea or brainstorm notes:** Run [`/sdd-discover`](skills/sdd-discover.md) and choose your preferred interview style (*With recommendations*, *Open-ended*, or *Hybrid*).
+- **Already have an approved `docs/project-idea.md`:** Run [`/sdd-prd`](skills/sdd-prd.md) to produce a strictly sourced `docs/prd.md`.
+- **Returning to an existing repo:** Run [`/sdd-status`](skills/sdd-status.md) (or `python <plugin-dir>/skills/sdd-status/scripts/spec_status.py --root .`) to inspect existing artifacts, detect blockers, and get the exact next command.
 - **Adding a milestone (`M2+`) or `v2` scope to an existing project:** See [Iterating After Milestone Review](workflow.md#iterating-after-milestone-review).
